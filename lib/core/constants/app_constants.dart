@@ -4,4 +4,5 @@ class AppConstants {
   
   static const String hiveCartBox = 'cart_box';
   static const String hiveAppSettingsBox = 'app_settings_box';
+  static const String hiveServicesBox = 'services_box';
 }

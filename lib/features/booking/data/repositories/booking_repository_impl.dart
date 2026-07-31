@@ -13,16 +13,13 @@ class BookingRepositoryImpl implements BookingRepository {
 
   @override
   Future<Either<Failure, String>> confirmBooking(BookingEntity booking) async {
-    if (await networkInfo.isConnected) {
-      try {
-        await Future.delayed(const Duration(seconds: 2));
-        final bookingId = 'BKG-${DateTime.now().millisecondsSinceEpoch}';
-        return Right(bookingId);
-      } catch (e) {
-        return const Left(ServerFailure());
-      }
-    } else {
-      return const Left(NetworkFailure());
+    // Offline Mocking: Even if offline, we process local bookings
+    try {
+      await Future.delayed(const Duration(seconds: 2));
+      final bookingId = 'BKG-${DateTime.now().millisecondsSinceEpoch}';
+      return Right(bookingId);
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
     }
   }
 }
